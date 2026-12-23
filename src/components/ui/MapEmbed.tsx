@@ -16,17 +16,34 @@ interface MapEmbedProps {
  */
 export function MapEmbed({ src, title }: MapEmbedProps) {
   const [loaded, setLoaded] = useState(false);
+  // Fokus erst nach einer Nutzeraktion setzen, nicht beim ersten Seitenaufbau.
+  const [toggled, setToggled] = useState(false);
+
+  function toggle() {
+    setToggled(true);
+    setLoaded((value) => !value);
+  }
 
   if (loaded) {
     return (
-      <iframe
-        title={title}
-        src={src}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        className="block h-full min-h-[420px] w-full"
-        style={{ border: 0 }}
-      />
+      <div className="flex h-full min-h-[420px] flex-col">
+        <iframe
+          title={title}
+          src={src}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          className="block min-h-[376px] w-full flex-1"
+          style={{ border: 0 }}
+        />
+        <button
+          type="button"
+          autoFocus={toggled}
+          onClick={toggle}
+          className="h-11 w-full shrink-0 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+        >
+          Karte ausblenden
+        </button>
+      </div>
     );
   }
 
@@ -40,7 +57,8 @@ export function MapEmbed({ src, title }: MapEmbedProps) {
       </p>
       <button
         type="button"
-        onClick={() => setLoaded(true)}
+        autoFocus={toggled}
+        onClick={toggle}
         className="mt-2 inline-flex h-12 items-center justify-center bg-white px-7 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-rose focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         Karte laden
