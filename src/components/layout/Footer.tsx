@@ -49,9 +49,9 @@ export function Footer() {
           </div>
 
           <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            <a href="/#leistungen" className="hover:text-white transition-colors">Leistungen</a>
+            <Link href="/#leistungen" className="hover:text-white transition-colors">Leistungen</Link>
             <Link href="/preise" className="hover:text-white transition-colors">Preise</Link>
-            <a href="/#kontakt" className="hover:text-white transition-colors">Kontakt</a>
+            <Link href="/#kontakt" className="hover:text-white transition-colors">Kontakt</Link>
             <Link href="/impressum" className="hover:text-white transition-colors">Impressum</Link>
             <Link href="/datenschutz" className="hover:text-white transition-colors">Datenschutz</Link>
           </nav>
