@@ -58,17 +58,6 @@ export default function ImpressumPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">Online-Streitbeilegung</h2>
-            <p>
-              Verbraucher haben die Möglichkeit, Beschwerden an die
-              Online-Streitbeilegungsplattform der EU zu richten:{" "}
-              <a className="hover:text-orchid" href="https://ec.europa.eu/odr" target="_blank" rel="noopener noreferrer">
-                ec.europa.eu/odr
-              </a>
-            </p>
-          </section>
-
-          <section className="space-y-2">
             <h2 className="mb-2 font-serif text-xl text-ink">Haftungsausschluss</h2>
             <p>
               Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte

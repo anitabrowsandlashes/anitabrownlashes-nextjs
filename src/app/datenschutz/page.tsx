@@ -6,6 +6,25 @@ export const metadata: Metadata = {
   description: "Datenschutzerklärung gemäß DSGVO.",
 };
 
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="space-y-2">
+      <h2 className="mb-2 font-serif text-xl text-ink">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <p>
+      <a className="underline underline-offset-2 hover:text-orchid" href={href} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    </p>
+  );
+}
+
 export default function DatenschutzPage() {
   return (
     <div className="pb-24 pt-36 md:pt-44">
@@ -16,347 +35,183 @@ export default function DatenschutzPage() {
         </h1>
 
         <div className="space-y-10 text-[0.95rem] leading-relaxed text-ink-soft">
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">1. Verantwortlicher</h2>
-            <p>
-              Verantwortlich für die Verarbeitung personenbezogener Daten auf
-              dieser Website ist:
-            </p>
+          <p>
+            Diese Datenschutzerklärung informiert Sie darüber, welche personenbezogenen Daten beim
+            Besuch dieser Website und bei der Kontaktaufnahme mit uns verarbeitet werden. Grundlage
+            sind die Datenschutz-Grundverordnung (DSGVO), das österreichische Datenschutzgesetz (DSG)
+            und das Telekommunikationsgesetz 2021 (TKG 2021).
+          </p>
+
+          <Section title="1. Verantwortliche">
             <p>
               {business.name} · {business.legalName}
               <br />
+              Inhaberin: Anita Lakatos
+              <br />
               {business.address.street}
               <br />
-              {business.address.zip} {business.address.city}
+              {business.address.zip} {business.address.city}, Österreich
               <br />
-              Österreich
-            </p>
-            <p>
-              Telefon:{" "}
-              <a className="hover:text-orchid" href={business.phoneHref}>
-                {business.phone}
-              </a>
+              E-Mail: <a className="hover:text-orchid" href={business.emailHref}>{business.email}</a>
               <br />
-              E-Mail:{" "}
-              <a className="hover:text-orchid" href={business.emailHref}>
-                {business.email}
-              </a>
+              Telefon: <a className="hover:text-orchid" href={business.phoneHref}>{business.phone}</a>
             </p>
-          </section>
+          </Section>
 
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">
-              2. Allgemeines zur Datenverarbeitung
-            </h2>
+          <Section title="2. Bereitstellung der Website">
             <p>
-              Der Schutz Ihrer persönlichen Daten ist uns wichtig. Wir
-              verarbeiten personenbezogene Daten ausschließlich im Rahmen der
-              geltenden gesetzlichen Bestimmungen, insbesondere der
-              Datenschutz-Grundverordnung (DSGVO), des österreichischen
-              Datenschutzgesetzes (DSG) und des Telekommunikationsgesetzes 2021
-              (TKG 2021).
+              Diese Website wird über Cloudflare Pages bereitgestellt (Cloudflare, Inc., 101 Townsend
+              St, San Francisco, CA 94107, USA). Bei jedem Aufruf verarbeitet Cloudflare technische
+              Verbindungsdaten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browserdaten, um die
+              Website sicher und zuverlässig auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1
+              lit. f DSGVO). Cloudflare handelt dabei als Auftragsverarbeiter; das Data Processing
+              Addendum (DPA) ist Bestandteil der Nutzungsbedingungen von Cloudflare. Treten beim
+              Verbindungsaufbau Fehler auf, kann Ihr Browser einen technischen Fehlerbericht an
+              Cloudflare senden (Network Error Logging).
             </p>
             <p>
-              Personenbezogene Daten sind Informationen, die sich auf eine
-              identifizierte oder identifizierbare natürliche Person beziehen.
+              Anfragen werden im weltweiten Netz von Cloudflare bearbeitet; eine Übermittlung in die
+              USA ist dabei möglich. Cloudflare ist nach eigenen Angaben nach dem EU-US Data Privacy
+              Framework zertifiziert (Angemessenheitsbeschluss der EU-Kommission) und verwendet
+              ergänzend die EU-Standardvertragsklauseln.
             </p>
-          </section>
+            <p>
+              Schriftarten und Bilder liefern wir selbst aus. Es wird dafür keine Verbindung zu Google
+              Fonts oder anderen externen Anbietern hergestellt.
+            </p>
+            <ExternalLink href="https://www.cloudflare.com/privacypolicy/">Datenschutz bei Cloudflare</ExternalLink>
+            <ExternalLink href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare Data Processing Addendum</ExternalLink>
+          </Section>
 
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">
-              3. Hosting und Server-Logfiles
-            </h2>
+          <Section title="3. Kontakt per E-Mail, Telefon und WhatsApp">
             <p>
-              Diese Website wird über Cloudflare Pages, einen Dienst der
-              Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA,
-              bereitgestellt.
+              Wenn Sie uns kontaktieren, verarbeiten wir Ihre Kontaktdaten und Ihre Nachricht, um Ihre
+              Anfrage zu beantworten und gegebenenfalls einen Termin zu vereinbaren. Rechtsgrundlage
+              sind vorvertragliche oder vertragliche Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO), sonst
+              unser berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f
+              DSGVO). Die Angabe Ihrer Daten ist freiwillig; ohne sie können wir Ihre Anfrage jedoch
+              nicht beantworten. Ein Kontaktformular gibt es auf dieser Website nicht.
             </p>
             <p>
-              Beim Aufruf der Website werden technisch erforderliche
-              Verbindungsdaten verarbeitet. Dazu können insbesondere IP-Adresse,
-              Browser- und Geräteinformationen, aufgerufene URL, Referrer, Datum
-              und Uhrzeit des Zugriffs sowie technische Verbindungsdaten gehören.
-              Die Verarbeitung ist erforderlich, um die Website sicher und
-              zuverlässig bereitzustellen und vor Missbrauch und Angriffen zu
-              schützen. Cloudflare selbst beschreibt unter anderem die
-              Verarbeitung von IP-Adressen sowie Routing-, System- und
-              Trafficinformationen von Endnutzern.
+              Unser E-Mail-Postfach wird von der IONOS SE, Elgendorfer Straße 57, 56410 Montabaur,
+              Deutschland, betrieben.
             </p>
             <p>
-              Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes
-              Interesse besteht in der sicheren, stabilen und technisch
-              fehlerfreien Bereitstellung unserer Website.
+              WhatsApp öffnet sich erst, wenn Sie einen WhatsApp-Link anklicken. Wenn Sie uns darüber
+              schreiben, werden insbesondere Ihre Telefonnummer, Ihr WhatsApp-Name und Ihre Nachricht
+              verarbeitet. Anbieter im Europäischen Wirtschaftsraum ist die WhatsApp Ireland Limited.
+              WhatsApp (Meta) kann Daten auch in den USA verarbeiten und stützt sich dafür nach
+              eigenen Angaben auf das EU-US Data Privacy Framework bzw. Standardvertragsklauseln.
             </p>
-            <p>
-              Cloudflare ist ein Unternehmen mit Sitz in den USA. Daten können
-              daher auch außerhalb des Europäischen Wirtschaftsraums verarbeitet
-              werden. Cloudflare ist nach eigenen Angaben unter dem EU-U.S. Data
-              Privacy Framework zertifiziert und verwendet ergänzend
-              Standardvertragsklauseln der Europäischen Kommission für
-              entsprechende internationale Datenübermittlungen.
-            </p>
-            <p>
-              Weitere Informationen zur Datenverarbeitung durch Cloudflare finden
-              Sie in der{" "}
-              <a
-                className="hover:text-orchid"
-                href="https://www.cloudflare.com/privacypolicy/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Datenschutzerklärung von Cloudflare
-              </a>
-              .
-            </p>
-          </section>
+            <ExternalLink href="https://www.ionos.de/terms-gtc/datenschutzerklaerung/">Datenschutz bei IONOS</ExternalLink>
+            <ExternalLink href="https://www.whatsapp.com/legal/privacy-policy-eea">Datenschutz bei WhatsApp</ExternalLink>
+          </Section>
 
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">4. Kontaktaufnahme</h2>
+          <Section title="4. Terminbuchung über Treatwell">
             <p>
-              Auf unserer Website steht kein Kontaktformular zur Verfügung. Eine
-              Kontaktaufnahme ist über die angegebenen E-Mail-Adressen und
-              Telefonnummern möglich. Die entsprechenden Links öffnen lediglich
-              die auf Ihrem Gerät eingerichtete E-Mail- bzw. Telefonanwendung.
-              Über die Website selbst werden dabei keine Kontaktdaten an uns
-              übertragen.
+              Für Online-Terminbuchungen verlinken wir auf die Buchungsplattform Treatwell. Auf
+              unserer Website ist kein Treatwell-Widget oder Tracking-Script eingebunden; eine
+              Verbindung wird erst hergestellt, wenn Sie den Buchungslink anklicken. Für die
+              Verarbeitung auf der Plattform gelten die Datenschutzbestimmungen von Treatwell. Die
+              Angaben zu Ihrer Buchung, die wir von Treatwell erhalten, verarbeiten wir zur
+              Durchführung Ihres Termins (Art. 6 Abs. 1 lit. b DSGVO).
             </p>
-            <p>
-              Wenn Sie anschließend per E-Mail oder telefonisch Kontakt mit uns
-              aufnehmen, verarbeiten wir die von Ihnen übermittelten Daten zur
-              Bearbeitung Ihrer Anfrage.
-            </p>
-            <p>
-              Soweit sich Ihre Anfrage auf eine Behandlung, Terminvereinbarung
-              oder ein anderes Vertragsverhältnis bezieht, erfolgt die
-              Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO. Bei
-              allgemeinen Anfragen erfolgt die Verarbeitung auf Grundlage unseres
-              berechtigten Interesses an der Bearbeitung Ihrer Anfrage gemäß
-              Art. 6 Abs. 1 lit. f DSGVO.
-            </p>
-            <p>
-              Die Daten werden nur so lange gespeichert, wie dies für die
-              Bearbeitung Ihrer Anfrage erforderlich ist oder gesetzliche
-              Aufbewahrungspflichten bestehen.
-            </p>
-          </section>
+            <ExternalLink href="https://www.treatwell.at/info/datenschutzrichtlinien/">Datenschutz bei Treatwell</ExternalLink>
+          </Section>
 
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">
-              5. Terminbuchung über Treatwell
-            </h2>
+          <Section title="5. Google Maps">
             <p>
-              Für Online-Terminbuchungen verlinken wir auf die externe
-              Buchungsplattform Treatwell. Auf unserer Website ist kein
-              Treatwell-Widget, iframe oder Tracking-Script eingebunden. Eine
-              Verbindung zu Treatwell wird erst hergestellt, wenn Sie den
-              entsprechenden Buchungslink aktiv anklicken.
+              Sie können sich unseren Standort auf einer Karte von Google Maps anzeigen lassen. Die
+              Karte wird nicht automatisch geladen. Solange Sie nicht auf „Karte laden“ klicken, wird
+              für die Karte keine Verbindung zu Google hergestellt.
             </p>
             <p>
-              Ab diesem Zeitpunkt erfolgt die weitere Verarbeitung Ihrer Daten
-              über Treatwell und nach Maßgabe der dort geltenden
-              Datenschutzbestimmungen.
+              Wenn Sie die Karte laden, werden Daten an Google übertragen, insbesondere Ihre
+              IP-Adresse und technische Angaben zu Ihrem Gerät und Browser. Google kann dabei auch
+              Cookies oder ähnliche Technologien verwenden. Anbieter im Europäischen Wirtschaftsraum
+              ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Eine
+              Übermittlung an die Google LLC in den USA ist möglich; diese ist nach dem EU-US Data
+              Privacy Framework zertifiziert.
             </p>
             <p>
-              Für Österreich nennt Treatwell derzeit die Treatwell DACH GmbH und
-              erläutert in seiner Datenschutzerklärung auch die
-              datenschutzrechtliche Zusammenarbeit mit den angeschlossenen
-              Salons.
+              Rechtsgrundlage ist Ihre Einwilligung durch den Klick auf „Karte laden“ (Art. 6 Abs. 1
+              lit. a DSGVO, § 165 Abs. 3 TKG 2021). Die Einwilligung wird nicht gespeichert. Sie
+              können sie jederzeit widerrufen, indem Sie unter der Karte auf „Karte ausblenden“
+              klicken oder die Seite neu laden bzw. verlassen. Bereits an Google übermittelte Daten
+              werden dadurch nicht zurückgeholt.
             </p>
-            <p>
-              Weitere Informationen finden Sie in den{" "}
-              <a
-                className="hover:text-orchid"
-                href="https://www.treatwell.at/info/datenschutzrichtlinien/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Datenschutzbestimmungen von Treatwell
-              </a>
-              .
-            </p>
-          </section>
+            <ExternalLink href="https://policies.google.com/privacy">Datenschutz bei Google</ExternalLink>
+          </Section>
 
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">6. Google Maps</h2>
+          <Section title="6. Externe Links (Google Maps, Instagram, Facebook)">
             <p>
-              Auf unserer Website stellen wir eine Standortkarte von Google Maps
-              zur Verfügung. Anbieter ist Google.
+              Links zu Google Maps, Instagram, Facebook und anderen Seiten öffnen sich erst nach Ihrem
+              Klick in einem neuen Fenster; vorher werden über diese Links keine Daten an die Anbieter
+              übertragen. Es werden keine Social-Media-Inhalte oder Plugins eingebettet. Nach dem
+              Klick gelten die Datenschutzbestimmungen des jeweiligen Anbieters; Übermittlungen in die
+              USA sind möglich.
             </p>
-            <p>
-              Die Karte wird nicht automatisch geladen. Erst wenn Sie die Karte
-              aktivieren, wird eine Verbindung zu Google hergestellt. Dabei können
-              insbesondere Ihre IP-Adresse, Browser- und Geräteinformationen sowie
-              weitere technische Nutzungsdaten an Google übertragen werden. Google
-              kann dabei auch Cookies oder vergleichbare Technologien einsetzen.
-            </p>
-            <p>
-              Die Aktivierung der Karte erfolgt freiwillig. Die damit verbundene
-              Datenverarbeitung erfolgt auf Grundlage Ihrer Einwilligung gemäß
-              Art. 6 Abs. 1 lit. a DSGVO sowie, soweit einschlägig, § 165 Abs. 3
-              TKG 2021.
-            </p>
-            <p>
-              Die Einwilligung wird nicht gespeichert. Sie können sie jederzeit
-              widerrufen, indem Sie unter der Karte auf „Karte ausblenden“
-              klicken oder die Seite neu laden bzw. verlassen. Beim Ausblenden
-              wird die Karte von der Seite entfernt. Bereits an Google
-              übermittelte Daten werden dadurch nicht zurückgeholt.
-            </p>
-            <p>
-              Alternativ kann die Studioadresse über einen externen
-              Google-Maps-Link geöffnet werden. Auch hierbei wird eine Verbindung
-              zu Google erst nach dem Anklicken des Links hergestellt.
-            </p>
-            <p>
-              Weitere Informationen zur Verarbeitung personenbezogener Daten durch
-              Google finden Sie in der{" "}
-              <a
-                className="hover:text-orchid"
-                href="https://policies.google.com/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Datenschutzerklärung von Google
-              </a>
-              .
-            </p>
-          </section>
+          </Section>
 
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">
-              7. Externe Links und soziale Netzwerke
-            </h2>
+          <Section title="7. Cookies und Browser-Speicher">
             <p>
-              Unsere Website enthält Links zu externen Diensten, insbesondere
-              Instagram, Facebook und WhatsApp.
+              Diese Website setzt selbst keine Cookies und verwendet keine Analyse-, Tracking- oder
+              Marketingtools. Cloudflare kann zur Abwehr von Angriffen im Einzelfall ein technisch
+              notwendiges Sicherheits-Cookie setzen.
             </p>
             <p>
-              Es sind keine Social-Media-Plugins, Meta Pixel, eingebetteten
-              Beiträge oder vergleichbare Tracking-Technologien dieser Anbieter
-              auf unserer Website eingebunden. Beim bloßen Besuch unserer Website
-              wird daher über diese Links keine Verbindung zu Instagram, Facebook
-              oder WhatsApp hergestellt. Erst wenn Sie einen entsprechenden Link
-              anklicken, verlassen Sie unsere Website und es gelten die
-              Datenschutzbestimmungen des jeweiligen Anbieters.
+              Wenn Sie den Hinweis zur lokalen Speicherung mit „Verstanden“ schließen, speichert Ihr
+              Browser den Vermerk „cookie_notice_dismissed = true“ im lokalen Speicher (localStorage),
+              damit der Hinweis nicht erneut erscheint. Der Vermerk wird nicht an uns übertragen und
+              bleibt gespeichert, bis Sie die Websitedaten in Ihrem Browser löschen.
             </p>
-          </section>
+          </Section>
 
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">
-              8. Cookies und lokale Speicherung
-            </h2>
-            <p>
-              Diese Website setzt keine eigenen Cookies und verwendet keine
-              Analyse-, Marketing- oder Tracking-Cookies. Es werden insbesondere
-              kein Google Analytics, Google Tag Manager, Meta Pixel, Microsoft
-              Clarity oder Hotjar eingesetzt.
-            </p>
-            <p>
-              Wenn Sie den Hinweis zur lokalen Speicherung mit „Verstanden“
-              schließen, wird lediglich die Information{" "}
-              <code className="rounded bg-lilac/50 px-1.5 py-0.5 font-mono text-[0.85rem] text-ink">
-                cookie_notice_dismissed = true
-              </code>{" "}
-              im lokalen Speicher (localStorage) Ihres Browsers gespeichert.
-              Dadurch merkt sich Ihr Browser, dass der Hinweis bereits geschlossen
-              wurde. Diese Information bleibt ausschließlich auf Ihrem Gerät und
-              wird nicht an uns oder einen Drittanbieter übertragen.
-            </p>
-            <p>Eine Analyse Ihres Nutzerverhaltens findet nicht statt.</p>
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">
-              9. Schriftarten und Bilder
-            </h2>
-            <p>
-              Die auf dieser Website verwendeten Schriftarten werden lokal über
-              unsere Website bereitgestellt. Beim Besuch der Website wird keine
-              Verbindung zu Google Fonts oder anderen externen Schriftanbietern
-              hergestellt.
-            </p>
-            <p>
-              Auch die auf der Website verwendeten Bilder werden lokal
-              bereitgestellt und nicht von externen Bild- oder CDN-Diensten
-              geladen.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">10. Speicherdauer</h2>
-            <p>
-              Personenbezogene Daten werden nur so lange verarbeitet und
-              gespeichert, wie dies für den jeweiligen Zweck erforderlich ist.
-              Eine darüber hinausgehende Speicherung erfolgt nur, soweit
-              gesetzliche Aufbewahrungs- oder Dokumentationspflichten bestehen
-              oder die Speicherung zur Geltendmachung, Ausübung oder Verteidigung
-              von Rechtsansprüchen erforderlich ist.
-            </p>
-            <p>
-              Nach Wegfall des Verarbeitungszwecks und Ablauf entsprechender
-              gesetzlicher Fristen werden die Daten gelöscht.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">11. Ihre Rechte</h2>
-            <p>
-              Ihnen stehen nach Maßgabe der gesetzlichen Voraussetzungen
-              insbesondere folgende Rechte zu:
-            </p>
+          <Section title="8. Empfänger">
             <ul className="list-disc space-y-1 pl-5">
-              <li>Recht auf Auskunft</li>
-              <li>Recht auf Berichtigung</li>
-              <li>Recht auf Löschung</li>
-              <li>Recht auf Einschränkung der Verarbeitung</li>
-              <li>Recht auf Datenübertragbarkeit</li>
-              <li>Recht auf Widerspruch gegen bestimmte Verarbeitungen</li>
-              <li>
-                Recht auf Widerruf einer erteilten Einwilligung mit Wirkung für
-                die Zukunft
-              </li>
+              <li>Cloudflare (Bereitstellung der Website, Auftragsverarbeiter)</li>
+              <li>IONOS (E-Mail-Postfach)</li>
+              <li>WhatsApp/Meta (wenn Sie uns über WhatsApp schreiben)</li>
+              <li>Google (nur wenn Sie die Karte laden)</li>
+              <li>Behörden und Gerichte, soweit gesetzlich erforderlich</li>
             </ul>
-            <p>
-              Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer
-              personenbezogenen Daten gegen das Datenschutzrecht verstößt, haben
-              Sie außerdem das Recht, Beschwerde bei der zuständigen
-              Aufsichtsbehörde einzureichen:
-            </p>
-            <p>
-              Österreichische Datenschutzbehörde
-              <br />
-              Barichgasse 40–42
-              <br />
-              1030 Wien
-              <br />
-              Österreich
-            </p>
-            <p>
-              <a
-                className="hover:text-orchid"
-                href="https://www.dsb.gv.at"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Österreichische Datenschutzbehörde
-              </a>
-            </p>
-          </section>
+          </Section>
 
-          <section className="space-y-2">
-            <h2 className="mb-2 font-serif text-xl text-ink">
-              12. Kontakt zum Datenschutz
-            </h2>
+          <Section title="9. Speicherdauer">
             <p>
-              Bei Fragen zur Verarbeitung Ihrer personenbezogenen Daten oder zur
-              Ausübung Ihrer Rechte erreichen Sie uns unter:
+              Anfragen löschen wir, sobald sie abschließend bearbeitet sind und keine Anschlussfragen
+              mehr zu erwarten sind, sofern keine gesetzlichen Aufbewahrungspflichten bestehen (z. B.
+              für Rechnungen sieben Jahre nach § 132 BAO). Technische Verbindungsdaten speichert
+              Cloudflare nur für Betrieb und Sicherheit; Umfang und Dauer richten sich nach den
+              Einstellungen des Cloudflare-Kontos und den Vorgaben von Cloudflare.
+            </p>
+          </Section>
+
+          <Section title="10. Ihre Rechte">
+            <p>
+              Sie haben nach Maßgabe der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art.
+              16), Löschung (Art. 17), Einschränkung (Art. 18) und Datenübertragbarkeit (Art. 20) sowie
+              das Recht, eine erteilte Einwilligung mit Wirkung für die Zukunft zu widerrufen (Art. 7
+              Abs. 3). Schreiben Sie dazu an{" "}
+              <a className="hover:text-orchid" href={business.emailHref}>{business.email}</a>.
             </p>
             <p>
-              <a className="hover:text-orchid" href={business.emailHref}>
-                {business.email}
-              </a>
+              <strong className="text-ink">Widerspruchsrecht:</strong> Soweit wir Daten auf Grundlage
+              berechtigter Interessen verarbeiten (Art. 6 Abs. 1 lit. f DSGVO), können Sie aus
+              Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art.
+              21 DSGVO).
             </p>
-          </section>
+          </Section>
+
+          <Section title="11. Beschwerderecht">
+            <p>
+              Sie können sich bei der österreichischen Datenschutzbehörde beschweren: Barichgasse
+              40–42, 1030 Wien.
+            </p>
+            <ExternalLink href="https://www.dsb.gv.at">Österreichische Datenschutzbehörde</ExternalLink>
+          </Section>
+
+          <p className="text-sm">Stand: Dezember 2026</p>
         </div>
       </div>
     </div>
