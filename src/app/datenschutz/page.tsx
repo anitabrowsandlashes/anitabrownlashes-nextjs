@@ -196,6 +196,13 @@ export default function DatenschutzPage() {
               TKG 2021.
             </p>
             <p>
+              Die Einwilligung wird nicht gespeichert. Sie können sie jederzeit
+              widerrufen, indem Sie unter der Karte auf „Karte ausblenden“
+              klicken oder die Seite neu laden bzw. verlassen. Beim Ausblenden
+              wird die Karte von der Seite entfernt. Bereits an Google
+              übermittelte Daten werden dadurch nicht zurückgeholt.
+            </p>
+            <p>
               Alternativ kann die Studioadresse über einen externen
               Google-Maps-Link geöffnet werden. Auch hierbei wird eine Verbindung
               zu Google erst nach dem Anklicken des Links hergestellt.
