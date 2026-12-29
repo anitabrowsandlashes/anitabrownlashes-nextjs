@@ -112,9 +112,10 @@ export default function DatenschutzPage() {
               Für Online-Terminbuchungen verlinken wir auf die Buchungsplattform Treatwell. Auf
               unserer Website ist kein Treatwell-Widget oder Tracking-Script eingebunden; eine
               Verbindung wird erst hergestellt, wenn Sie den Buchungslink anklicken. Für die
-              Verarbeitung auf der Plattform gelten die Datenschutzbestimmungen von Treatwell. Die
-              Angaben zu Ihrer Buchung, die wir von Treatwell erhalten, verarbeiten wir zur
-              Durchführung Ihres Termins (Art. 6 Abs. 1 lit. b DSGVO).
+              Verarbeitung auf der Plattform gelten die Datenschutzbestimmungen von Treatwell. Wenn Sie
+              über Treatwell einen Termin bei uns buchen, gibt Treatwell Ihre Buchungsdaten an uns
+              weiter. Wir verarbeiten sie, um Ihren Termin zu planen und durchzuführen (Art. 6 Abs. 1
+              lit. b DSGVO).
             </p>
             <ExternalLink href="https://www.treatwell.at/info/datenschutzrichtlinien/">Datenschutz bei Treatwell</ExternalLink>
           </Section>
@@ -130,8 +131,8 @@ export default function DatenschutzPage() {
               IP-Adresse und technische Angaben zu Ihrem Gerät und Browser. Google kann dabei auch
               Cookies oder ähnliche Technologien verwenden. Anbieter im Europäischen Wirtschaftsraum
               ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Eine
-              Übermittlung an die Google LLC in den USA ist möglich; diese ist nach dem EU-US Data
-              Privacy Framework zertifiziert.
+              Übermittlung an die Google LLC in den USA ist möglich; Google ist nach eigenen Angaben nach
+              dem EU-US Data Privacy Framework zertifiziert.
             </p>
             <p>
               Rechtsgrundlage ist Ihre Einwilligung durch den Klick auf „Karte laden“ (Art. 6 Abs. 1
@@ -179,9 +180,9 @@ export default function DatenschutzPage() {
 
           <Section title="9. Speicherdauer">
             <p>
-              Anfragen löschen wir, sobald sie abschließend bearbeitet sind und keine Anschlussfragen
-              mehr zu erwarten sind, sofern keine gesetzlichen Aufbewahrungspflichten bestehen (z. B.
-              für Rechnungen sieben Jahre nach § 132 BAO). Technische Verbindungsdaten speichert
+              Wir speichern Anfragen so lange, wie es für ihre Bearbeitung und allfällige Anschlussfragen
+              erforderlich ist, und darüber hinaus, soweit gesetzliche Aufbewahrungspflichten
+              bestehen (z. B. für Rechnungen sieben Jahre nach § 132 BAO). Technische Verbindungsdaten speichert
               Cloudflare nur für Betrieb und Sicherheit; Umfang und Dauer richten sich nach den
               Einstellungen des Cloudflare-Kontos und den Vorgaben von Cloudflare.
             </p>

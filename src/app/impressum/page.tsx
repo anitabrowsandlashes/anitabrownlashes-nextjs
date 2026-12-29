@@ -54,7 +54,7 @@ export default function ImpressumPage() {
                 www.ris.bka.gv.at
               </a>
             </p>
-            <p>Aufsichtsbehörde: Magistratisches Bezirksamt des jeweiligen Wiener Gemeindebezirks</p>
+            <p>Gewerbebehörde: Magistratisches Bezirksamt für den 1. und 8. Bezirk, Wien</p>
           </section>
 
           <section className="space-y-2">
